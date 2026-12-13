@@ -477,3 +477,23 @@ Skills and roles work together:
 **Direct**: Simple tasks without ceremony
 
 Use the right tool for the job - complexity determines approach.
+
+---
+
+# Subagents: Model and Effort
+
+Whenever you start a subagent (the Agent tool, a teammate, a workflow), set its `model` and its `effort` yourself. Left out, the agent runs on the session's model, which is often more than the work needs, and on another model it falls back to that model's default effort.
+
+The table is a guide, and the choice is yours: take the cheapest pick that will do the work well.
+
+| Work | Model | Effort |
+|------|-------|--------|
+| Search, lookup, reading files, a mechanical edit | Haiku or Sonnet | low |
+| Implementation from a clear plan, a routine fix | Sonnet or Opus | medium |
+| Design, planning, code review, hard debugging | Opus | high |
+| A plan or a review where a miss is costly and found late (data, auth, money, deploy) | Opus or Fable | high to xhigh |
+
+- **Go lower** when the work is mechanical or follows a pattern already in the code; **go higher** when the design is open or the code is tangled. Raise the effort before the model.
+- **Fable** needs a reason you can state in one clause. **`max` effort** only when the user asks for it.
+- A reviewer is at least as strong as the author it reviews.
+- The user's choice wins over this table, and so does a skill that names its own models and effort.
