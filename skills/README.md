@@ -36,7 +36,7 @@
 - Autonomous, when the features should also be merged while you are away
 - A full run when the risk warrants a reviewed plan and a second opinion on the review itself (the judge)
 
-**Output**: Run sheet, brief and rulings (and the plan of a full run) in `<project>/.claude/task/`, branch with one commit per step, PR, all checks green
+**Output**: Project sheet, and per feature the run sheet, brief and rulings (and the plan of a full run) in `<project>/.claude/task/`, branch with one commit per step, PR, all checks green
 
 **Learn more**: `~/.claude/skills/orchestrator-mode/USAGE.md`
 

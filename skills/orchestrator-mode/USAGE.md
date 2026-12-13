@@ -28,7 +28,9 @@ bring:
      review).
 
    Either way the run's file is `<project>/.claude/task/<name>.md`: the run sheet, the
-   brief, the orchestrator's rulings, and the steps (the plan, in a full run).
+   brief, the orchestrator's rulings, and the steps (the plan, in a full run). Reviews,
+   verdicts and lists to fix are files in the run's scratch folder, passed between
+   agents by path.
 4. **Deliver** — the full suite on the final commit on every supported runtime version,
    push, PR, CI, a summary. In a supervised run you merge, unless the run sheet gives the
    merge to the orchestrator; an autonomous run the orchestrator merges.
@@ -85,6 +87,17 @@ resumes on your answer.
 
 **A red baseline**: you choose between fixing it first and working on top of it; on top,
 the failing tests are carried as known failures in every run.
+
+**What it keeps on disk**: the project sheet `<project>/.claude/task/PROJECT.md`, written
+at setup (checks, runtime versions, known failures, machine rules, merge terms, the
+session's scratch folder), which every agent reads before its run's file. Correct it
+there if something is wrong; the orchestrator re-reads it after every compaction.
+
+**How the skill is laid out**: `SKILL.md` holds what the orchestrator must know at any
+moment and is kept short enough to survive a context compaction whole (`validate.sh`
+checks it). `setup.md` is the session setup, `forms.md` the forms and the steps taken
+with you (brief, tiers, run sheet, Gate 1, summary), and `agents/*.md` the instructions
+each subagent reads for itself.
 
 **Already have a plan?** `"implement plan: <path>"` (task-implementation).
 **Want the plan only?** `"use task preparation for <feature>"`.
