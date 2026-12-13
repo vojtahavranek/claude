@@ -46,23 +46,36 @@ Asked once per project, before its first autonomous Gate 1. Find out two facts a
 1. **Read the code** the feature touches, far enough to ask informed questions (an Explore agent for a wide sweep).
 2. **Ask in one round**, each question with your recommendation; AskUserQuestion where the answer is a choice. Cover behaviour, edge cases, what is out of scope, acceptance criteria, and every ambiguity the code showed you.
 3. **Write the brief**: Goal / Behaviour / Out of scope / Acceptance criteria, numbered (A1, A2, …) / Constraints (project rules that bind this change) / Decisions (the user's answers, in their words). It is complete when it holds no "TBD" and no product decision you made for the user.
-4. **Pick the tier and the shape** from the table below.
+4. **Pick the tier and the shape** from **Tiers** below, and each agent's model and effort from **Models and effort**.
 
 ## Tiers
 
 Risk sets the tier; size does not.
 
-| Tier | When | Shape | Plan: author / reviewer / judge | Implementation: author / reviewer / judge |
-|------|------|-------|------|------|
-| `light` | Docs, copy, isolated UI; a failure is visible and harmless | lean | high / high / standard | standard / high / standard |
-| `normal` | A feature with logic | lean; full when **important** | high / top / high | high (standard when the change is mechanical) / top / high |
-| `risky` | Touches a data store or migration, auth or secrets, money, install/uninstall or the user's system config, deploy, a public interface, concurrency, or an area the project docs call dangerous | full | top / top / high | high / top / high |
+| Tier | When | Shape |
+|------|------|-------|
+| `light` | Docs, copy, isolated UI; a failure is visible and harmless | lean |
+| `normal` | A feature with logic | lean; full when **important** |
+| `risky` | Touches a data store or migration, auth or secrets, money, install/uninstall or the user's system config, deploy, a public interface, concurrency, or an area the project docs call dangerous | full |
 
-`top` is the strongest model available (Fable), `high` is Opus, `standard` is Sonnet; pass it as the Agent tool's `model`.
+The shape in the table is the default. A `normal` feature that is **important** runs full: the user calls it important, its design is still open after the brief, other work will build on it, or it is likely to need more than about 8 steps (a lean run has one developer and no milestones). In each of these a wrong plan would be found only in the code review. Propose lean for a `risky` change whose brief settles every design decision.
 
-A lean run uses the implementation column's author and reviewer, and no judge. The shape in the table is the default. A `normal` feature that is **important** runs full: the user calls it important, its design is still open after the brief, other work will build on it, or it is likely to need more than about 8 steps (a lean run has one developer and no milestones). In each of these a wrong plan would be found only in the code review. Propose lean for a `risky` change whose brief settles every design decision.
+## Models and effort
 
-For a case the table does not cover: the plan outranks the implementation, a reviewer is at least as strong as its author, and the judge may sit one level below the reviewer.
+You pick each agent's model and effort, and write both on the run sheet. The table is a guide: each cell gives the usual pick and the range around it, and you choose inside the range by what this feature needs.
+
+| Tier | Planner | Developer | Plan reviewer, code reviewer | Judge |
+|------|------|------|------|------|
+| `light` | Opus or Sonnet · medium | Sonnet · low to medium | Opus or Sonnet · medium | Sonnet · medium |
+| `normal` | Opus · high | Opus · medium to high; Sonnet · medium when the change is mechanical | Opus · high | Opus or Sonnet · medium |
+| `risky` | Opus · high to xhigh | Opus · high | Fable · high, or Opus · xhigh when the risk is narrow | Opus · high |
+
+- **Go lower** when the brief or the plan settles the design, the change follows a pattern already in the code, or the step is mechanical.
+- **Go higher** when the design is open, the code is tangled or unfamiliar, other work will build on the result, or a round already missed something. Raise the effort before the model.
+- **Fable** is for the review of a `risky` plan or of `risky` code, where a miss is costly and found late, and for the last fix round before a run parks. Anywhere else it needs a reason you can write in one clause beside the pick.
+- **`max` effort** only when the user asks for it.
+
+Three things hold whatever you pick: a reviewer is at least as strong as its author (by model, then by effort), the planner is at least as strong as the developers, and the judge may sit one level below the reviewer. A lean run has a developer and a code reviewer, and no judge. The user may overrule any pick at Gate 1; a pick you change during the run goes under Rulings with its reason.
 
 ## Run sheet
 
@@ -72,7 +85,7 @@ The head of `<project>/.claude/task/<feature>.md`, with the brief in it and an e
 Feature: <name>        Tier: <tier> (<the reason>)        Shape: <lean | full> (<the reason>)
 Autonomy: <supervised | autonomous>
 Brief: <the brief: Goal / Behaviour / Out of scope / Acceptance criteria A1, A2, … / Constraints / Decisions>
-Models: <lean: developer / reviewer | full: plan <author/reviewer/judge>, implementation <author/reviewer/judge>>
+Models: <lean: developer / reviewer | full: plan <author/reviewer/judge>, implementation <author/reviewer/judge>>, each as <model · effort> (<the reason, for a pick outside the usual>)
 Estimate: <agents, rough duration>; cheaper: <what a smaller shape or tier would leave out | nothing smaller>
 Branch: <branch> from <default branch>    Checkout: <main checkout | worktree path>
 Scratch: <session scratch>/<feature> (agents' copies, reviews, verdicts, lists to fix)

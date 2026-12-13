@@ -16,7 +16,7 @@ bring:
 1. **Brief** — it reads the code and asks you everything in one round (behaviour, edge
    cases, out of scope, acceptance criteria).
 2. **Gate 1** — you approve the run sheet: the brief, the risk tier, the shape of the
-   run, the model of each agent, an estimate with the cheaper option, branch, checks,
+   run, the model and effort of each agent, an estimate with the cheaper option, branch, checks,
    delivery. This is the only approval; in an autonomous full run it comes after the
    reviewed plan.
 3. **The run**, in one of two shapes:
@@ -50,19 +50,25 @@ whether it may bypass a required review on its own PRs where your account can. A
 merge that deploys it verifies the deploy; a failed one stops all further merges in that
 project and comes to you.
 
-**Tiers** set the models and the default shape. A reviewer is never weaker than its
-author:
+**Tiers** set the default shape and guide the model and the effort of each agent. The
+orchestrator picks both inside a range and shows them on the run sheet; the usual picks:
 
-| Tier | Shape | Plan: author / reviewer / judge | Implementation: author / reviewer / judge |
-|------|-------|------|------|
-| `light` (docs, copy, isolated UI) | lean | Opus / Opus / Sonnet | Sonnet / Opus / Sonnet |
-| `normal` (a feature with logic) | lean; full when important | Opus / Fable / Opus | Opus / Fable / Opus |
-| `risky` (data, auth, money, install, deploy) | full | Fable / Fable / Opus | Opus / Fable / Opus |
+| Tier | Shape | Planner | Developer | Reviewers | Judge |
+|------|-------|------|------|------|------|
+| `light` (docs, copy, isolated UI) | lean | Opus · medium | Sonnet · medium | Opus · medium | Sonnet · medium |
+| `normal` (a feature with logic) | lean; full when important | Opus · high | Opus · high | Opus · high | Opus · medium |
+| `risky` (data, auth, money, install, deploy) | full | Opus · high | Opus · high | Fable · high | Opus · high |
 
-A lean run uses the implementation column's author and reviewer, and no judge. A `normal`
-feature runs full when it is important: you call it important, its design is still open
-after the brief, other work will build on it, or it is likely to need more than about 8
-steps. Overrule the tier, the shape or any single model at Gate 1.
+It goes lower for mechanical work and a settled design, and higher for an open design or
+tangled code, raising the effort before the model. Fable is kept for the review of a
+`risky` plan or `risky` code and for the last fix round before a run parks; anywhere else
+the run sheet gives the reason. A reviewer is never weaker than its author, and `max`
+effort is used only when you ask.
+
+A lean run has a developer and a reviewer, and no judge. A `normal` feature runs full when
+it is important: you call it important, its design is still open after the brief, other
+work will build on it, or it is likely to need more than about 8 steps. Overrule the tier,
+the shape or any single model or effort at Gate 1.
 
 A supervised run only stops mid-run for real blockers: a decision that is yours and the
 brief left open, a Critical finding or red checks that survive the fix rounds, an action
