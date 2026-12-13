@@ -59,6 +59,13 @@ REQUIRED_FILES=(
     "skills/product-discovery/SKILL.md"
     "skills/complex-task-implementation/SKILL.md"
     "skills/orchestrator-mode/SKILL.md"
+    "skills/orchestrator-mode/setup.md"
+    "skills/orchestrator-mode/forms.md"
+    "skills/orchestrator-mode/agents/planner.md"
+    "skills/orchestrator-mode/agents/plan-reviewer.md"
+    "skills/orchestrator-mode/agents/developer.md"
+    "skills/orchestrator-mode/agents/code-reviewer.md"
+    "skills/orchestrator-mode/agents/judge.md"
 )
 
 for file in "${REQUIRED_FILES[@]}"; do
@@ -126,7 +133,37 @@ for skill_dir in "$CLAUDE_DIR"/skills/*/; do
 done
 
 # ============================================================================
-header "5. Repo config"
+header "5. Skills that must survive a compaction"
+# ============================================================================
+
+# After a compaction Claude Code re-attaches an invoked skill cut to 20,000
+# characters: a "Base directory for this skill: <dir>" line, the body without
+# its frontmatter, and a 100-character truncation marker. What lies past the
+# cut is gone without a word, so a skill that runs long unattended sessions
+# has to fit whole.
+REATTACH_BUDGET=19900
+REATTACH_WARN_HEADROOM=300
+COMPACTION_SAFE_SKILLS=("orchestrator-mode")
+
+for name in "${COMPACTION_SAFE_SKILLS[@]}"; do
+    skill_dir="$CLAUDE_DIR/skills/$name"
+    skill_file="$skill_dir/SKILL.md"
+    [[ -f "$skill_file" ]] || continue  # reported missing above
+    body_chars=$(awk 'NR==1 && /^---$/ {fm=1; next} fm==1 && /^---$/ {fm=2; next} fm!=1' "$skill_file" | wc -m)
+    header_line="Base directory for this skill: $skill_dir"
+    used=$(( body_chars + ${#header_line} + 2 ))
+    headroom=$(( REATTACH_BUDGET - used ))
+    if (( headroom < 0 )); then
+        fail "skills/$name/SKILL.md is $(( -headroom )) characters over what survives a compaction ($used of $REATTACH_BUDGET): move text into a file beside it"
+    elif (( headroom < REATTACH_WARN_HEADROOM )); then
+        warn "skills/$name/SKILL.md has $headroom characters left before a compaction cuts it ($used of $REATTACH_BUDGET)"
+    else
+        pass "skills/$name/SKILL.md survives a compaction whole ($used of $REATTACH_BUDGET characters, $headroom left)"
+    fi
+done
+
+# ============================================================================
+header "6. Repo config"
 # ============================================================================
 
 # Check .env exists in repo
