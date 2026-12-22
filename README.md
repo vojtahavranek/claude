@@ -7,6 +7,7 @@ Shared [Claude Code](https://claude.ai/claude-code) configuration — roles, ski
 | Path | Description |
 |------|-------------|
 | `CLAUDE.md` | Global instructions (role system, skills, workflows) |
+| `models.md` | Which model and effort does which kind of work; the one file to edit when new models come out |
 | `roles/` | Role definitions (architect, developer, PM, PO, reviewer) |
 | `skills/` | Skill workflows (discovery, planning, implementation) |
 | `statusline.sh` | Custom status line script |

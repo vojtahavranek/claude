@@ -278,7 +278,7 @@ Recognize these patterns as role exit requests:
 
 ### Source of truth: the config repo
 
-`~/.claude/CLAUDE.md`, `~/.claude/roles/`, `~/.claude/skills/` and `~/.claude/statusline.sh` are **generated copies**. The source is the repo at `{{PROJECTS_DIR}}/claude` (GitHub `vojtahavranek/claude`), and `sync.sh` overwrites the copies from it. To change any of them:
+`~/.claude/CLAUDE.md`, `~/.claude/models.md`, `~/.claude/roles/`, `~/.claude/skills/` and `~/.claude/statusline.sh` are **generated copies**. The source is the repo at `{{PROJECTS_DIR}}/claude` (GitHub `vojtahavranek/claude`), and `sync.sh` overwrites the copies from it. To change any of them:
 
 1. Edit the file in `{{PROJECTS_DIR}}/claude` on a branch from `main`. For the projects path, use the `PROJECTS_DIR` placeholder (in double curly braces, as elsewhere in the repo), not the absolute path. The repo is public, so keep secrets and private details out.
 2. Run `./sync.sh && ./validate.sh` from the repo; both must pass, and the session picks up the change.
@@ -477,3 +477,11 @@ Skills and roles work together:
 **Direct**: Simple tasks without ceremony
 
 Use the right tool for the job - complexity determines approach.
+
+---
+
+# Subagents: Model and Effort
+
+Whenever you start a subagent (the Agent tool, a teammate, a workflow), set its `model` and its `effort` yourself. Left out, the agent runs on the session's model, which is often more than the work needs, and on another model it falls back to that model's default effort.
+
+`~/.claude/models.md` says which model and effort fit which kind of work. Read it before the first subagent of a session, and take the cheapest level that will do the work well. It is a guide: the user's choice wins over it, and so does a skill that names its own levels.

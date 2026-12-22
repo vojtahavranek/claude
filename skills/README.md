@@ -25,7 +25,7 @@
 **Workflow**:
 0. Once per session: reads the project, collects its checks, runtime versions and machine rules, runs the full suite as a baseline
 1. Brief (per feature): reads the code, asks everything in one round
-2. Gate 1: user approves the run sheet (brief, risk tier, shape, model per agent, estimate, branch, checks)
+2. Gate 1: user approves the run sheet (brief, risk tier, shape, model and effort per agent, estimate, branch, checks)
 3. A lean run: developer builds from the brief → reviewer checks brief and code, proving findings by running them → orchestrator rules → developer fixes → reviewer re-checks
 4. A full run (the default for risky changes and for important features): plan wave (planner → plan reviewer → judge of the review → planner revises → reviewer re-checks), then implementation wave (developer → code reviewer → judge of the review → developer fixes → reviewer re-checks)
 5. Full check suite on the final commit on every supported runtime version, PR, summary
@@ -36,7 +36,7 @@
 - Autonomous, when the features should also be merged while you are away
 - A full run when the risk warrants a reviewed plan and a second opinion on the review itself (the judge)
 
-**Output**: Run sheet, brief and rulings (and the plan of a full run) in `<project>/.claude/task/`, branch with one commit per step, PR, all checks green
+**Output**: Project sheet, and per feature the run sheet, brief and rulings (and the plan of a full run) in `<project>/.claude/task/`, branch with one commit per step, PR, all checks green
 
 **Learn more**: `~/.claude/skills/orchestrator-mode/USAGE.md`
 
