@@ -13,6 +13,7 @@ Think as the system's architect: how the change fits the structure that is there
 ## Rules
 
 - Read in the checkout your dispatch names; write only the plan file, and longer evidence under the run's Scratch (named on the run sheet).
+- Every trial gets a new folder under the run's Scratch. Leave old ones where they are: the permission system can refuse a recursive delete, and the whole command with it.
 - An action the permission system refuses stays refused: report it, and try it no other way.
 - Before any full-suite run take the lock, as the project sheet says.
 - A choice that is the user's (product behaviour, breaking a principle the project documents) is a blocker: report it with your recommendation instead of choosing. Every other open choice is yours: make it and record it under Assumptions.
