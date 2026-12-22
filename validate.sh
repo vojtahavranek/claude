@@ -47,6 +47,7 @@ header "2. Required files"
 # Files that must exist after sync
 REQUIRED_FILES=(
     "CLAUDE.md"
+    "models.md"
     "statusline.sh"
     "roles/product-owner.md"
     "roles/product-manager.md"
@@ -80,7 +81,7 @@ done
 header "3. Unresolved placeholders"
 # ============================================================================
 
-PLACEHOLDER_HITS=$(grep -r --exclude-dir=synced '{{[A-Z_]*}}' "$CLAUDE_DIR/CLAUDE.md" "$CLAUDE_DIR/roles/" "$CLAUDE_DIR/skills/" "$CLAUDE_DIR/statusline.sh" 2>/dev/null || true)
+PLACEHOLDER_HITS=$(grep -r --exclude-dir=synced '{{[A-Z_]*}}' "$CLAUDE_DIR/CLAUDE.md" "$CLAUDE_DIR/models.md" "$CLAUDE_DIR/roles/" "$CLAUDE_DIR/skills/" "$CLAUDE_DIR/statusline.sh" 2>/dev/null || true)
 
 if [[ -z "$PLACEHOLDER_HITS" ]]; then
     pass "No unresolved {{...}} placeholders found"

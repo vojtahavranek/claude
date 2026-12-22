@@ -46,7 +46,7 @@ Asked once per project, before its first autonomous Gate 1. Find out two facts a
 1. **Read the code** the feature touches, far enough to ask informed questions (an Explore agent for a wide sweep).
 2. **Ask in one round**, each question with your recommendation; AskUserQuestion where the answer is a choice. Cover behaviour, edge cases, what is out of scope, acceptance criteria, and every ambiguity the code showed you.
 3. **Write the brief**: Goal / Behaviour / Out of scope / Acceptance criteria, numbered (A1, A2, …) / Constraints (project rules that bind this change) / Decisions (the user's answers, in their words). It is complete when it holds no "TBD" and no product decision you made for the user.
-4. **Pick the tier and the shape** from **Tiers** below, and each agent's model and effort from **Models and effort**.
+4. **Pick the tier and the shape** from **Tiers** below, and each agent's level from **Models and effort**.
 
 ## Tiers
 
@@ -62,20 +62,23 @@ The shape in the table is the default. A `normal` feature that is **important** 
 
 ## Models and effort
 
-You pick each agent's model and effort, and write both on the run sheet. The table is a guide: each cell gives the usual pick and the range around it, and you choose inside the range by what this feature needs.
+You pick a **level** for each agent; `~/.claude/models.md` says which model and effort a level means today, and the range around it. Read it before you fill the run sheet.
 
 | Tier | Planner | Developer | Plan reviewer, code reviewer | Judge |
 |------|------|------|------|------|
-| `light` | Opus or Sonnet · medium | Sonnet · low to medium | Opus or Sonnet · medium | Sonnet · medium |
-| `normal` | Opus · high | Opus · medium to high; Sonnet · medium when the change is mechanical | Opus · high | Opus or Sonnet · medium |
-| `risky` | Opus · high to xhigh | Opus · high | Fable · high, or Opus · xhigh when the risk is narrow | Opus · high |
+| `light` | `standard` | `small` | `small` | none (lean) |
+| `normal` | `deep` | `standard` | `standard` | `standard` |
+| `risky` | `deep` | `standard` to `deep` | `deep` | `deep` |
+
+The table is a guide:
 
 - **Go lower** when the brief or the plan settles the design, the change follows a pattern already in the code, or the step is mechanical.
-- **Go higher** when the design is open, the code is tangled or unfamiliar, other work will build on the result, or a round already missed something. Raise the effort before the model.
-- **Fable** is for the review of a `risky` plan or of `risky` code, where a miss is costly and found late, and for the last fix round before a run parks. Anywhere else it needs a reason you can write in one clause beside the pick.
-- **`max` effort** only when the user asks for it.
+- **Go higher** when the design is open, the code is tangled or unfamiliar, other work will build on the result, or a round already missed something.
+- **`second opinion`** is for the last fix round before a run parks, and for a decision that is hard to reverse. For the second, propose it to the user with the brief: one extra plan reviewer beside the normal one, whose report the judge gets as well.
 
-Three things hold whatever you pick: a reviewer is at least as strong as its author (by model, then by effort), the planner is at least as strong as the developers, and the judge may sit one level below the reviewer. A lean run has a developer and a code reviewer, and no judge. The user may overrule any pick at Gate 1; a pick you change during the run goes under Rulings with its reason.
+What holds whatever you pick: a reviewer is a fresh agent on a level no lower than its author's, and the planner's level is no lower than the developers'. A lean run has a developer and a code reviewer, and no judge; a `light` run made full takes a `small` judge. The user may overrule any pick at Gate 1; a pick you change during the run goes under Rulings with its reason.
+
+When you know of a newer model than the **Checked** line of `models.md` names, say so in one line at Gate 1. Leave the file as it is.
 
 ## Run sheet
 
@@ -85,7 +88,7 @@ The head of `<project>/.claude/task/<feature>.md`, with the brief in it and an e
 Feature: <name>        Tier: <tier> (<the reason>)        Shape: <lean | full> (<the reason>)
 Autonomy: <supervised | autonomous>
 Brief: <the brief: Goal / Behaviour / Out of scope / Acceptance criteria A1, A2, … / Constraints / Decisions>
-Models: <lean: developer / reviewer | full: plan <author/reviewer/judge>, implementation <author/reviewer/judge>>, each as <model · effort> (<the reason, for a pick outside the usual>)
+Models: <lean: developer / reviewer | full: plan <author/reviewer/judge>, implementation <author/reviewer/judge>>, each as <level: model · effort> (<the reason, for a pick outside the usual>)
 Estimate: <agents, rough duration>; cheaper: <what a smaller shape or tier would leave out | nothing smaller>
 Branch: <branch> from <default branch>    Checkout: <main checkout | worktree path>
 Scratch: <session scratch>/<feature> (agents' copies, reviews, verdicts, lists to fix)

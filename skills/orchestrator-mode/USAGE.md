@@ -50,20 +50,21 @@ whether it may bypass a required review on its own PRs where your account can. A
 merge that deploys it verifies the deploy; a failed one stops all further merges in that
 project and comes to you.
 
-**Tiers** set the default shape and guide the model and the effort of each agent. The
-orchestrator picks both inside a range and shows them on the run sheet; the usual picks:
+**Tiers** set the default shape and guide the level of each agent. A level is a kind of
+work; `~/.claude/models.md` says which model and effort it means today, and why. When new
+models come out, that file is the only one to edit. The usual levels:
 
 | Tier | Shape | Planner | Developer | Reviewers | Judge |
 |------|-------|------|------|------|------|
-| `light` (docs, copy, isolated UI) | lean | Opus · medium | Sonnet · medium | Opus · medium | Sonnet · medium |
-| `normal` (a feature with logic) | lean; full when important | Opus · high | Opus · high | Opus · high | Opus · medium |
-| `risky` (data, auth, money, install, deploy) | full | Opus · high | Opus · high | Fable · high | Opus · high |
+| `light` (docs, copy, isolated UI) | lean | `standard` | `small` | `small` | none |
+| `normal` (a feature with logic) | lean; full when important | `deep` | `standard` | `standard` | `standard` |
+| `risky` (data, auth, money, install, deploy) | full | `deep` | `standard` to `deep` | `deep` | `deep` |
 
-It goes lower for mechanical work and a settled design, and higher for an open design or
-tangled code, raising the effort before the model. Fable is kept for the review of a
-`risky` plan or `risky` code and for the last fix round before a run parks; anywhere else
-the run sheet gives the reason. A reviewer is never weaker than its author, and `max`
-effort is used only when you ask.
+The orchestrator goes lower for mechanical work and a settled design, and higher for an
+open design or tangled code, and the run sheet shows the model and effort it picked. The
+`second opinion` level, a different model, is used for the last fix round before a run
+parks and, when you agree to it, as an extra reviewer of a decision that is hard to
+reverse. A reviewer is always a fresh agent on a level no lower than its author's.
 
 A lean run has a developer and a reviewer, and no judge. A `normal` feature runs full when
 it is important: you call it important, its design is still open after the brief, other

@@ -32,6 +32,7 @@ declare -A PLACEHOLDERS=(
 # Files and directories to sync (relative to repo root)
 SYNC_ITEMS=(
     "CLAUDE.md"
+    "models.md"
     "roles"
     "skills"
     "statusline.sh"
