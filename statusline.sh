@@ -1,8 +1,8 @@
 #!/bin/bash
 # Status line script for Claude Code
-#   Opus 5.5 | ████░░░░░░ 42% ⧗ 12 min | 5h 73%↑ 1:48 · 7d 62% 3d 4h | skyvest 🔀 fix-x #131 ✓
+#   Opus 5.5 | ████░░░░░░ 42% of 1M ⧗ 12 min | 5h 73%↑ 1:48 · 7d 62% 3d 4h | skyvest 🔀 fix-x #131 ✓
 # Segments (each hidden when it has no data):
-#   model | context bar + % | prompt-cache countdown |
+#   model | context bar + % of window size | prompt-cache countdown |
 #   plan limits + reset (5h always, 7d only above 50%) |
 #   repo + branch (🌿 instead of 🔀 in a worktree) + PR of the branch
 
@@ -16,15 +16,25 @@ SEP = f" {DIM}|{R} "
 def level_color(pct):
     return GREEN if pct < 50 else YELLOW if pct < 80 else RED
 
+def fmt_size(tokens):
+    # 1000000 -> 1M, 1500000 -> 1.5M, 200000 -> 200k
+    unit, suffix = (1_000_000, "M") if tokens >= 1_000_000 else (1000, "k")
+    return f"{round(tokens / unit, 1):g}{suffix}"
+
 def context_segment(data):
-    pct = (data.get("context_window") or {}).get("used_percentage")
+    cw = data.get("context_window") or {}
+    pct = cw.get("used_percentage")
     if pct is None:
         return None
     width = 10
     filled = min(width, max(0, round(pct / 100 * width)))
     color = level_color(pct)
     bar = f"{color}{chr(0x2588) * filled}{R}{DIM}{chr(0x2591) * (width - filled)}{R}"
-    return f"{bar} {color}{pct:.0f}%{R}"
+    out = f"{bar} {color}{pct:.0f}%{R}"
+    size = cw.get("context_window_size")
+    if size:
+        out += f" {DIM}of {fmt_size(size)}{R}"
+    return out
 
 def cache_segment(data, now):
     # Shown only while a warm cache exists; once it expires the next
