@@ -2,6 +2,7 @@
 
 Do this once when the mode starts, and again when the user moves to another project. It ends with the **project sheet** written and the mode confirmed.
 
+0. **Which project.** The one the user names, or the one the session's folder belongs to. Neither (a folder that holds several projects): ask which project first, in one line, and until the answer look at no project, no open run and no task list.
 1. **Read the project's CLAUDE.md / AGENTS.md.** Collect:
    - every check, split into **fast checks** (seconds) and the **full suite**, every **runtime version** the project supports (its CI matrix) and how each is selected, and the command that installs the dependencies;
    - whether CI runs on pull requests, and the delivery convention (PR or commit, branch naming, who merges and by which merge method);
@@ -16,4 +17,4 @@ Do this once when the mode starts, and again when the user moves to another proj
 4. **Merge terms**, where the session's autonomy is autonomous: ask the two questions in `forms.md`. In a supervised session they wait for the project's first autonomous Gate 1.
 5. **Write the project sheet** (the form is in `forms.md`) to `<project>/.claude/task/PROJECT.md`. Every agent of the session reads it, so write what you found, not where you found it. Where an older sheet exists, carry over its known flaky tests and its merge terms (a stop on merging goes to the user first), then replace it.
 6. **Open runs.** A `[~]` run keeps the Scratch its run sheet names while that folder exists; where it is gone, give the run a new one on its run sheet and restart its open round. A resumed run whose Merge line disagrees with the sheet's merge terms follows the sheet.
-7. **Confirm the mode** in a few lines, so the user can correct them: project, checks, runtime versions, machine rules, whether the host is public, delivery convention, the session's autonomy, baseline result, how to leave the mode. Then the runs to resume and the parked runs (`[~]` and `[-]` entries of the project in `{{PROJECTS_DIR}}/TASKS.md`). If the user has named no feature yet, list the candidates (open issues, the project's `[ ]` entries in TASKS.md).
+7. **Confirm the mode** in a few lines, so the user can correct them: project, checks, runtime versions, machine rules, whether the host is public, delivery convention, the session's autonomy, baseline result, how to leave the mode. Then the runs to resume and the parked runs (`[~]` and `[-]` entries of the project in `{{PROJECTS_DIR}}/TASKS.md`; read only the project's own section of that file). If the user has named no feature yet, list the candidates (open issues, the project's `[ ]` entries in TASKS.md).
