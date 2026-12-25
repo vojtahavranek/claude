@@ -1,8 +1,8 @@
 #!/bin/bash
 # Status line script for Claude Code
-#   Opus 5.5 | ████░░░░░░ 42% of 1M ⧗ 12 min | 5h 73%↑ 1:48 · 7d 62% 3d 4h | skyvest 🔀 fix-x #131 ✓
+#   Opus 5.5 | ████░░░░░░ 42% of 500k ⧗ 12 min | 5h 73%↑ 1:48 · 7d 62% 3d 4h | skyvest 🔀 fix-x #131 ✓
 # Segments (each hidden when it has no data):
-#   model | context bar + % of window size | prompt-cache countdown |
+#   model | context bar + % of the auto-compact limit | prompt-cache countdown |
 #   plan limits + reset (5h always, 7d only above 50%) |
 #   repo + branch (🌿 instead of 🔀 in a worktree) + PR of the branch
 
@@ -21,6 +21,37 @@ def fmt_size(tokens):
     unit, suffix = (1_000_000, "M") if tokens >= 1_000_000 else (1000, "k")
     return f"{round(tokens / unit, 1):g}{suffix}"
 
+AUTO_LIMIT = 400_000  # what auto-compact "auto" means today on a model with a 1M window
+
+def context_limit(data, cw, pct):
+    # used_percentage counts against the auto-compact window, which the input does
+    # not carry. Look it up in the settings, and trust a limit only when it agrees
+    # with the token count; when none does, show no limit instead of a wrong one.
+    size = cw.get("context_window_size")
+    if not size:
+        return None
+    try:
+        with open(os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "settings.json")) as f:
+            settings = json.load(f)
+        model = (data.get("model") or {}).get("id", "").split("[")[0]
+        own = ((settings.get("modelSettings") or {}).get(model) or {}).get("autoCompactWindow")
+        saved = own or settings.get("autoCompactWindow")
+        enabled = settings.get("autoCompactEnabled", True)
+    except Exception:
+        saved, enabled = None, True
+    auto = AUTO_LIMIT if size >= 1_000_000 else size
+    env = os.environ.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW", "")
+    candidates = [int(env) if env.isdigit() else None, saved if isinstance(saved, int) else auto, auto, size]
+    if not enabled:
+        candidates = [size]
+    tokens = cw.get("total_input_tokens")
+    for limit in candidates:
+        if limit:
+            limit = min(limit, size)
+            if not tokens or abs(tokens * 100 / limit - pct) <= 1:
+                return limit
+    return None
+
 def context_segment(data):
     cw = data.get("context_window") or {}
     pct = cw.get("used_percentage")
@@ -31,9 +62,9 @@ def context_segment(data):
     color = level_color(pct)
     bar = f"{color}{chr(0x2588) * filled}{R}{DIM}{chr(0x2591) * (width - filled)}{R}"
     out = f"{bar} {color}{pct:.0f}%{R}"
-    size = cw.get("context_window_size")
-    if size:
-        out += f" {DIM}of {fmt_size(size)}{R}"
+    limit = context_limit(data, cw, pct)
+    if limit:
+        out += f" {DIM}of {fmt_size(limit)}{R}"
     return out
 
 def cache_segment(data, now):
