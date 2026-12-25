@@ -31,7 +31,8 @@ A `[~]` entry of the project in `{{PROJECTS_DIR}}/TASKS.md` is a run to resume: 
 
 ## In the mode
 
-- **Yours to do directly**: answering questions, reading code, ruling, verifying, git plumbing, delivering.
+- **Yours to do directly**: answering questions, ruling, verifying, git plumbing, delivering.
+- **Read little.** Agents read the code; you open the lines a decision, a Critical or a dispute turns on. Look at a diff with `--stat`, not whole. Send long output (a suite, a log) to a file in Scratch and read the part you need.
 - **A change with no judgement in it** (a typo, a rename the user dictates): one developer on level `mechanical` (`Plan file: none`, the change in Notes) on its own branch from `origin/<default>`, in a checkout chosen as for a run; you check the diff, run the fast checks and deliver per the project's convention. No waves.
 - **Everything else is a run.** A wave runs in the background: stay with the user meanwhile, typically agreeing the next brief.
 - **Checkout.** A run works in the main checkout when that is clean, at `origin/<default>`, held by no other run and not the one the user runs the product from, so container-backed checks see the changes. Otherwise it gets its own worktree before its brief (`git worktree add <path> -b <branch> --no-track origin/<default>`), so its brief, plan and reviews read the default branch.
@@ -90,7 +91,7 @@ The **merge terms** stand on the project sheet, asked once per project before it
 
 ## Brief and Gate 1
 
-Read the code the feature touches, ask the user everything in one round, write the brief, pick the tier, the shape and each agent's model and effort, fill the run sheet and ask for Go: the steps, the **Tiers** and **Models and effort** tables and the forms are in `forms.md`; what a level means is in `~/.claude/models.md`. The brief is complete when it holds no "TBD" and no product decision you made for the user.
+Have the code the feature touches read, ask the user everything in one round, write the brief, pick the tier, the shape and each agent's model and effort, fill the run sheet and ask for Go: the steps, the **Tiers** and **Models and effort** tables and the forms are in `forms.md`.
 
 Several features brought together: agree a brief and a run sheet for each in the same conversation, then start their runs in parallel. Runs that share files land in the order the run sheets name. The later one still opens its PR; once the earlier one is merged, by you or by the user, it takes in the default branch, and its re-check and the gate of Stage 3 run again on the new commit.
 
@@ -106,7 +107,7 @@ Then continue without waiting; an autonomous run goes to Gate 1.
 
 1. **Branch.** In the main checkout: `git fetch`, then `git checkout -b <branch> --no-track origin/<default>` (a worktree is already on its branch). Record `BASE=$(git rev-parse HEAD)`. **Resume**: the branch has `Step N:` commits → check it out (in its worktree if it has one), `BASE=$(git merge-base HEAD origin/<default>)`, continue from the first missing step with a new developer and `Resume after step <K>`.
 2. **Developer.** Dispatch a `developer`. One commit per step. **Milestones** (full runs; a lean run is one milestone): cut a plan of more than about 8 steps into milestones of consecutive steps and run steps 2–4 once per milestone, each with a new developer and the diff from the HEAD recorded before it; reviewer and judge get `Steps built so far`, and the plan's acceptance checklist is checked only at the last milestone, whose review covers `$BASE..HEAD`.
-3. **Verify.** `git log --oneline $BASE..HEAD` and `git diff --stat $BASE..HEAD`: every commit is a step, every touched file belongs to the plan or the developer's steps, every acceptance criterion is done and shown by a test or a named check, and the docs the project keeps in step are updated. In a lean run, read `## Assumptions` and rule on each one (Rulings) before the review starts. Run the full suite yourself. Red, a gap, or out-of-scope edits → the developer, with the output by path. **Developer blocker**: in a full run a plan error → SendMessage the planner to amend the plan, read the amendment as in Stage 1 step 2, then the developer continues; in a lean run you rule, or **interrupt** when the decision is the user's.
+3. **Verify.** `git log --oneline $BASE..HEAD` and `git diff --stat $BASE..HEAD`: every commit is a step, every touched file belongs to the plan or the developer's steps, the developer's report names a test or a check for every acceptance criterion, and the docs the project keeps in step are updated. In a lean run, read `## Assumptions` and rule on each one (Rulings) before the review starts. Run the full suite yourself. Red, a gap, or out-of-scope edits → the developer, with the output by path. **Developer blocker**: in a full run a plan error → SendMessage the planner to amend the plan, read the amendment as in Stage 1 step 2, then the developer continues; in a lean run you rule, or **interrupt** when the decision is the user's.
 4. **Review, judge, act** per **Rulings and rounds**: the developer commits the fixes as `Review: <what>`; re-run the full suite.
 
 ## Rulings and rounds
@@ -124,9 +125,9 @@ The same rules close both waves.
 
 ## Stage 3: Deliver
 
-1. **Public text.** Where the host is public, read the diff, the commit messages and the PR text you are about to send for what must not be published: people, employers, local paths and machine names, the names of the run's agents and files, anything of the brief the user called private. Fix it now: a commit after the gate means the gate again.
+1. **Public text.** Where the host is public, nothing private is published: people, employers, local paths and machine names, the names of the run's agents and files, anything of the brief the user called private. The code reviewer checks the diff for it. You read the commit messages, the PR text and any commit no reviewer saw. Fix it now, before the gate.
 2. **The gate.** The full suite green on your own run: a clean tree at the final HEAD, every supported runtime version, under the lock. A green run on an earlier commit does not count; any commit after it means the gate again.
-3. **Acceptance.** Tick every acceptance criterion of the brief against the code or a check run. List what only the user can do (manual checks, production steps) and what no test can show (**not proven**: behaviour that needs the real system, a guess about another program).
+3. **Acceptance.** Tick every acceptance criterion of the brief against the review's Acceptance list or a check run; open the code where they leave doubt. List what only the user can do (manual checks, production steps) and what no test can show (**not proven**: behaviour that needs the real system, a guess about another program).
 4. **Deliver** per the project's convention: `git push -u origin <branch>`, `gh pr create` to the default branch, naming the issue it closes if there is one; wait for CI where the project runs it. Red CI goes back to the developer, then push again; max 2 fix rounds, then **interrupt**.
 5. **Merge.** Merging stays with the user unless the run sheet says you merge. Then merge only this session's own PRs, by the project's merge method, only with the gate green on exactly the PR's head (`gh pr merge --match-head-commit <sha>`) and CI green where the project runs it. A required review is bypassed (`--admin`) only where the Merge line grants it; approving a PR is never yours. After your merge:
    - `git diff <gated sha> <merge commit>` shows only what the default branch gained meanwhile;

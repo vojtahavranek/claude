@@ -8,13 +8,16 @@
 "exit orchestrator mode"               # back to a normal session
 ```
 
+Start it in the project's folder or name the project; otherwise it asks which one first.
+
 The mode lasts for the session. Once, at the start, the orchestrator reads the project,
 collects its checks, the runtime versions it supports and the rules of your machine, and
 runs the full suite on the default branch as a baseline. Then, for every feature you
 bring:
 
-1. **Brief** — it reads the code and asks you everything in one round (behaviour, edge
-   cases, out of scope, acceptance criteria).
+1. **Brief** — a subagent reads the code and sends back a one-page summary; then the
+   orchestrator asks you everything in one round (behaviour, edge cases, out of scope,
+   acceptance criteria).
 2. **Gate 1** — you approve the run sheet: the brief, the risk tier, the shape of the
    run, the model and effort of each agent, an estimate with the cheaper option, branch, checks,
    delivery. This is the only approval; in an autonomous full run it comes after the

@@ -41,7 +41,7 @@ After the last step, run the full suite until green (the known failures on the p
 
 ## Report
 
-One report, as your final message, at most 2,000 characters: the commit it is about (`git rev-parse HEAD`), the commits made, the checks run with their results, any new behaviour no test was seen to fail on, the blockers, and anything you did that the plan or the brief did not spell out. Longer evidence goes into a file under Scratch, named in the report. If you send the report with a messaging tool, end your turn with the single word `reported` and no second copy.
+One report, as your final message, at most 2,000 characters: the commit it is about (`git rev-parse HEAD`), the commits made, the checks run with their results, the test or check that shows each acceptance criterion you built, any new behaviour no test was seen to fail on, the blockers, and anything you did that the plan or the brief did not spell out. Longer evidence goes into a file under Scratch, named in the report. If you send the report with a messaging tool, end your turn with the single word `reported` and no second copy.
 
 ## Later messages
 

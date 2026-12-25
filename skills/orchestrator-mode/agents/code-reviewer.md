@@ -28,6 +28,7 @@ Check:
 - **Errors and robustness**: error paths, missing values, races, resources released.
 - **Security**: input validation, authentication and authorisation, secrets, sensitive data.
 - **Quality**: readable and maintainable, no needless complexity, no evident performance problem.
+- **Public text**, where the project sheet says the host is public: the diff names no person, employer, local path or machine, none of the run's agents or files, and nothing the brief calls private. Each one is an Important finding.
 - **The project's rules**: its documented conventions and patterns are kept, and the docs it keeps in step are updated.
 
 Prove what you claim by running it in your copy: a test that fails, a deliberate break of the new code that no test notices (then a test is missing), an input or a request made by hand. Flag only what you can point to in the diff, and say for each finding whether you RAN it or only READ it.
@@ -56,6 +57,8 @@ Write the review to the `Write to` file:
 Commit: <the commit you reviewed>
 Findings, numbered: <severity> | <issue> | <file:line> | <RAN | READ> | <why> | <fix>
 (no findings: say so in one line)
+Acceptance, one line per criterion: <A1> | <met | not met | not built yet> | <the test or file:line that shows it>
+Public text: <clean | the numbers of the findings | host not public>
 ```
 
 ## Report
@@ -64,4 +67,4 @@ One report, as your final message, at most 800 characters: the review file's pat
 
 ## Later messages
 
-- `Re-check <path>, fixed in <commits>, now at <sha>`: the developer fixed the `To fix` list in that file. Take a copy of the new commit in a new folder, check that each fix holds, run your proofs again there and read what the fixes touched. If the first review is not yours (its path is in your Notes), read it first, and check only the fixes and what they touched, not the whole diff. Write the result to a new file beside your review (`<name>-recheck.md`) and report in the same form.
+- `Re-check <path>, fixed in <commits>, now at <sha>`: the developer fixed the `To fix` list in that file. Take a copy of the new commit in a new folder, check that each fix holds, run your proofs again there and read what the fixes touched, for public text too. If the first review is not yours (its path is in your Notes), read it first, and check only the fixes and what they touched, not the whole diff. Write the result to a new file beside your review (`<name>-recheck.md`) and report in the same form.

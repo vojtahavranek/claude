@@ -43,7 +43,7 @@ Asked once per project, before its first autonomous Gate 1. Find out two facts a
 
 ## Brief
 
-1. **Read the code** the feature touches, far enough to ask informed questions (an Explore agent for a wide sweep).
+1. **Have the code read.** An Explore agent on level `small`, one per feature, gets the feature in the user's words and returns at most one page: the files and line ranges the feature touches, how it works today, the pattern and the tests to follow, the project rules that bind it, and what the code leaves open. Then open only the lines a question turns on. Where you can already name the one or two files, read them yourself.
 2. **Ask in one round**, each question with your recommendation; AskUserQuestion where the answer is a choice. Cover behaviour, edge cases, what is out of scope, acceptance criteria, and every ambiguity the code showed you.
 3. **Write the brief**: Goal / Behaviour / Out of scope / Acceptance criteria, numbered (A1, A2, …) / Constraints (project rules that bind this change) / Decisions (the user's answers, in their words). It is complete when it holds no "TBD" and no product decision you made for the user.
 4. **Pick the tier and the shape** from **Tiers** below, and each agent's level from **Models and effort**.
